@@ -1,0 +1,28 @@
+// Create these measures in the fact_sales table.
+Revenue = SUM ( fact_sales[revenue] )
+
+Orders = DISTINCTCOUNT ( fact_sales[order_id] )
+
+Avg Order Value = DIVIDE ( [Revenue], [Orders] )
+
+COGS = SUMX ( fact_sales, fact_sales[quantity] * RELATED ( dim_product[unit_cost] ) )
+
+Gross Margin % = DIVIDE ( [Revenue] - [COGS], [Revenue] )
+
+Revenue Previous Month =
+CALCULATE ( [Revenue], DATEADD ( dim_date[date], -1, MONTH ) )
+
+Revenue Growth % =
+DIVIDE ( [Revenue] - [Revenue Previous Month], [Revenue Previous Month] )
+
+Avg Stock Value =
+AVERAGEX (
+    VALUES ( fact_inventory[date_key] ),
+    CALCULATE (
+        SUMX ( fact_inventory, fact_inventory[stock_units] * RELATED ( dim_product[unit_cost] ) )
+    )
+)
+
+Inventory Turnover = DIVIDE ( [COGS], [Avg Stock Value] )
+
+Outlet Rank = RANKX ( ALLSELECTED ( dim_outlet ), [Revenue],, DESC )
