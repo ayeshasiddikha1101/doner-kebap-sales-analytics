@@ -1,12 +1,28 @@
 # Döner Kebap Sales Management System
 
+**When and where does a döner chain earn its money?**
+
 Sales analytics for a döner business with five outlets: a Python ETL pipeline, a SQL star schema and DAX measures for Power BI. It answers three questions: which outlets earn the most, when the rush hours are, and how fast stock turns over.
 
 ![Overview of revenue, outlets, rush hours and stock turnover](docs/overview.png)
 
-> Personal project, first built in May 2026. The original files were lost with an old laptop. This is a December 2026 rebuild, made with AI assistance (Claude). The outlets and all figures are synthetic.
+> Personal project. The Power BI report in `original-report/` is from April 2026. The Python and SQL pipeline was added in December 2026, with AI assistance (Claude). The outlets and all figures are synthetic.
 
-## How it works
+## The Power BI report
+
+![Power BI report with peak hours, best sellers, customer types and monthly revenue](docs/original-report.png)
+
+[`original-report/doner-kebap.pbix`](original-report/doner-kebap.pbix) covers 9,956 orders from four Stuttgart outlets between January 2023 and June 2024, about €82,400 in revenue. It shows:
+
+- **Rush hours:** 12 to 2 p.m. and 6 to 8 p.m.
+- **Best seller:** Döner Classic, about 30% of revenue
+- **Customers:** regulars bring in 39% of revenue, students 24%
+
+The monthly chart adds up both years. January to June is in the data twice, so the drop after June is not a real decline.
+
+## The pipeline
+
+The pipeline is a separate, larger example with five outlets and one year of data.
 
 1. `src/generate_data.py` creates one year of till and stock exports, including typical export problems.
 2. `src/etl.py` removes duplicates, fixes outlet names, sorts out invalid rows with a reason and loads SQLite.
@@ -33,4 +49,4 @@ python -m pytest
 ## Limits
 
 - The data is random, so the results say nothing about a real business.
-- The Power BI file itself is not included yet, only the measures and setup steps.
+- The Power BI report uses its own data set. For the pipeline there are measures and setup steps, but no finished report yet.
